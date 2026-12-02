@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desteklenen veritabanları: SQL, NoSQL, vektör ve graf | LewIDE</title>
+<meta name="description" content="LewIDE'nin desteklediği veritabanları: PostgreSQL, MySQL, SQLite, SQL Server, ClickHouse, DuckDB, MongoDB, Redis, Qdrant, Neo4j ve denendikleri sürümler.">
+<link rel="canonical" href="{{SITE}}/tr/databases/">
+<link rel="alternate" hreflang="en" href="{{SITE}}/databases/">
+<link rel="alternate" hreflang="tr" href="{{SITE}}/tr/databases/">
+<link rel="alternate" hreflang="x-default" href="{{SITE}}/databases/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e9e9ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151718" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LewIDE">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="LewIDE'nin desteklediği veritabanları">
+<meta property="og:description" content="İlişkisel, doküman, anahtar-değer, vektör ve graf veritabanları tek bir açık kaynaklı masaüstü istemcisinde; her birinin denendiği sürümlerle.">
+<meta property="og:url" content="{{SITE}}/tr/databases/">
+<meta property="og:image" content="{{SITE}}/media/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="LewIDE, her veritabanı için açık kaynaklı masaüstü istemcisi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LewIDE'nin desteklediği veritabanları">
+<meta name="twitter:description" content="İlişkisel, doküman, anahtar-değer, vektör ve graf veritabanları tek bir açık kaynaklı masaüstü istemcisinde; her birinin denendiği sürümlerle.">
+<meta name="twitter:image" content="{{SITE}}/media/social-preview.png">
+<meta name="twitter:image:alt" content="LewIDE, her veritabanı için açık kaynaklı masaüstü istemcisi">
+<link rel="preload" href="../../fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="LewIDE ana sayfa">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 2v27M5 26h25" stroke="currentColor" stroke-width="3.5" fill="none"/><rect x="14" y="12" width="8" height="8" fill="var(--accent)"/></svg>
+      <span class="wordmark">Lew<span>IDE</span></span>
+    </a>
+    <nav class="nav" aria-label="Ana menü">
+      <a href="./" aria-current="page">Veritabanları</a>
+      <a href="../#ai">Yapay zekâ</a>
+      <a href="../download/">İndir</a>
+      <a href="../roadmap/">Yol haritası</a>
+    </nav>
+    <div class="tools">
+      <a class="tool" href="../../databases/" hreflang="en" lang="en" title="English">EN</a>
+      <button class="tool" id="theme-toggle" type="button" aria-label="Açık ve koyu tema arasında geç" title="Tema">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="tool" href="https://github.com/peritotr/lewide" title="GitHub'da LewIDE" aria-label="GitHub'da LewIDE">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <p class="eyebrow">Desteklenen veritabanları</p>
+    <h1>Her tür veritabanı, kendine uygun bir görünümde</h1>
+    <p class="lead">LewIDE ilişkisel veritabanlarını, doküman depolarını, anahtar-değer depolarını, vektör ve graf veritabanlarını açar. Uyumlu motorlar bir sürücüyü paylaşır: CockroachDB, YugabyteDB ve TimescaleDB PostgreSQL sürücüsünü, MariaDB ve TiDB MySQL sürücüsünü, Valkey Redis sürücüsünü kullanır.</p>
+    <p class="muted">"Denendiği sürüm" sütunu, her sürücünün hangi sunucularda denendiğini gösterir: uygulamanın içinde ve her değişiklikte gerçek sunuculara karşı çalışan otomatik testlerde. Denenmemiş yollar yol haritasında ve depoda yazılı.</p>
+  </div>
+
+  <section aria-labelledby="relational">
+    <div class="wrap">
+      <h2 id="relational">İlişkisel ve analitik</h2>
+      <p class="lead">Sayfalama ve filtreli veri tablosu; sen tek transaction'da uygulayana kadar bekleyen satır düzenlemeleri; sütun, indeks, anahtar ve tetikleyici değişiklikleriyle tablo yapısı; sorgu planları, içe ve dışa aktarma.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Veritabanı</th><th scope="col">Neler var</th><th scope="col">Denendiği sürüm</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">PostgreSQL</th><td>Düzenlenebilir tablo, yapı ve sütun değişiklikleri, tetikleyiciler, içe ve dışa aktarma, sorgu planları</td><td class="small">PostgreSQL 17; SSH tüneliyle ve TLS ile</td></tr>
+            <tr><th scope="row">CockroachDB</th><td>PostgreSQL'in görünümleri</td><td class="small">CockroachDB, PostgreSQL sürücüsünün testlerinde</td></tr>
+            <tr><th scope="row">YugabyteDB</th><td>PostgreSQL'in görünümleri; yapı değişiklikleri tek tek çalışır</td><td class="small">YugabyteDB 2025.2</td></tr>
+            <tr><th scope="row">TimescaleDB</th><td>PostgreSQL'in görünümleri; hypertable'lar tablo gibi açılır</td><td class="small">PostgreSQL 17 üzerinde TimescaleDB 2.25</td></tr>
+            <tr><th scope="row">MySQL, MariaDB</th><td>Düzenlenebilir tablo, yapı, içe ve dışa aktarma</td><td class="small">MySQL 8.4; MariaDB 11 sürücünün testlerinde</td></tr>
+            <tr><th scope="row">TiDB</th><td>MySQL'in görünümleri (TiDB'de tetikleyici yok)</td><td class="small">TiDB 8.5</td></tr>
+            <tr><th scope="row">SQLite</th><td>Aynısı, yerel bir dosyada</td><td class="small">SQLite 3.54</td></tr>
+            <tr><th scope="row">Microsoft SQL Server</th><td>Düzenlenebilir tablo, sütun değişiklikleri, sorgu planları, Durdur, adlı örnekler (named instance)</td><td class="small">SQL Server 2022; Windows oturum açma henüz yok</td></tr>
+            <tr><th scope="row">ClickHouse</th><td>İptal edilebilen hızlı sorgular, sütun değişiklikleri, içe ve dışa aktarma; ClickHouse anahtarı tek bir satırı belirlemediği için tablo salt okunur</td><td class="small">ClickHouse 25.8</td></tr>
+            <tr><th scope="row">DuckDB</th><td>Uygulamanın içinde, sunucu gerekmez: düzenlenebilir tablo, sütun değişiklikleri, içe ve dışa aktarma</td><td class="small">DuckDB 2.0.1 (uygulamayla gelir)</td></tr>
+            <tr><th scope="row">InfluxDB 3</th><td>Zaman serileri üzerinde SQL; salt okunur tablo, yapıda tag ve field'lar</td><td class="small">InfluxDB 3.12 Core; InfluxDB 1.x ve 2.x desteklenmiyor</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="document">
+    <div class="wrap">
+      <h2 id="document">Doküman</h2>
+      <p class="lead">Dokümanlar ağaç, tablo ya da JSON olarak. Düzenlemeler hemen, her biri tek bir komutla uygulanır ve komut gösterilir; Production bağlantısı önce sorar.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Veritabanı</th><th scope="col">Neler var</th><th scope="col">Denendiği sürüm</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">MongoDB</th><td>Filtreler, saklanan türü koruyan yerinde düzenleme, aggregation pipeline, indeksler, JSON ve CSV dışa aktarma</td><td class="small">MongoDB 8.0</td></tr>
+            <tr><th scope="row">Elasticsearch, OpenSearch</th><td>Query DSL, alan kısaltması ya da query string ile indeksler; eşzamanlı bir değişikliği reddeden düzenlemeler; sorgu sekmelerinde Dev Tools istekleri</td><td class="small">Elasticsearch 8.19, OpenSearch 2.19; sayfalama 10.000 sonuçta durur</td></tr>
+            <tr><th scope="row">Couchbase</th><td>Bucket ve collection'a göre dokümanlar, yerinde düzenleme; sorgu sekmelerinde SQL++</td><td class="small">Couchbase Community 8.0.2</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="key-value">
+    <div class="wrap">
+      <h2 id="key-value">Anahtar-değer</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Veritabanı</th><th scope="col">Neler var</th><th scope="col">Denendiği sürüm</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Redis, Valkey</th><td>Her temel tür için editörleri olan anahtar tarayıcı, TTL, yeniden adlandırma, kenar çubuğunda anahtar önekleri, TLS. Anahtarlar KEYS ile değil SCAN ile listelenir; stream ve modül türleri salt okunur</td><td class="small">Redis 7.4; Valkey sürücünün testlerinde</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="vector">
+    <div class="wrap">
+      <h2 id="vector">Vektör</h2>
+      <p class="lead">Vektörle, nokta kimliğiyle ya da bir yapay zekâ sağlayıcısının embedding modeli üzerinden metinle arama; payload filtreleri ve en düşük skor.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Veritabanı</th><th scope="col">Neler var</th><th scope="col">Denendiği sürüm</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Qdrant</th><td>Payload filtreli vektör araması, Benzerlerini bul; tasarım gereği salt okunur</td><td class="small">Qdrant 1.20</td></tr>
+            <tr><th scope="row">Milvus</th><td>Filtreli ve adlı vektörlü arama; salt okunur</td><td class="small">Milvus 3.0.6</td></tr>
+            <tr><th scope="row">pgvector</th><td>Vektör sütunu olan PostgreSQL tabloları bir vektör veritabanı gibi aranır, yanında SQL</td><td class="small">PostgreSQL 17 üzerinde pgvector 0.8.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="graph">
+    <div class="wrap">
+      <h2 id="graph">Graf</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Veritabanı</th><th scope="col">Neler var</th><th scope="col">Denendiği sürüm</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Neo4j</th><td>Explain, Biçimlendir ve Kaydet ile Cypher editörü; sürükleme, yakınlaştırma ve genişletme yapılabilen graf tuvali; tablo ve metin görünümleri</td><td class="small">Neo4j 5.19 ve sonrası (HTTP Query API); transaction ve iptal henüz yok</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="everywhere">
+    <div class="wrap split">
+      <div>
+        <h2 id="everywhere">Her bağlantıda</h2>
+        <ul class="checks">
+          <li>Parolalar sistemin anahtar zincirinde; bağlantı dosyalarında asla yer almaz.</li>
+          <li>Parola ya da anahtarla SSH tüneli ve sunucunun host anahtarının denetimi.</li>
+          <li>Kendi CA dosyanla ve başka bir ada göre denetimle TLS.</li>
+          <li>Production bağlantıları her yerde işaretli; her yazmadan önce onay.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Henüz desteklenmeyenler</h2>
+        <p>Oracle, Snowflake ve BigQuery uygulamada "henüz desteklenmiyor" olarak listeleniyor. <a href="../roadmap/">Yol haritasına</a> bak ya da başka bir veritabanı istemek için <a href="https://github.com/peritotr/lewide/issues">GitHub'da</a> bir issue aç.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../" aria-label="LewIDE ana sayfa">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 2v27M5 26h25" stroke="currentColor" stroke-width="3.5" fill="none"/><rect x="14" y="12" width="8" height="8" fill="var(--accent)"/></svg>
+          <span class="wordmark">Lew<span>IDE</span></span>
+        </a>
+        <p>Her veritabanı için ücretsiz, açık kaynaklı bir masaüstü istemcisi.</p>
+      </div>
+      <nav aria-label="Site">
+        <h2>Site</h2>
+        <ul>
+          <li><a href="./">Veritabanları</a></li>
+          <li><a href="../download/">İndir</a></li>
+          <li><a href="../roadmap/">Yol haritası</a></li>
+          <li><a href="../../databases/" hreflang="en" lang="en">English</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Proje">
+        <h2>Proje</h2>
+        <ul>
+          <li><a href="https://github.com/peritotr/lewide">GitHub</a></li>
+          <li><a href="https://github.com/peritotr/lewide/releases">Sürümler</a></li>
+          <li><a href="https://github.com/peritotr/lewide/issues">Hata bildirimleri</a></li>
+          <li><a href="https://github.com/peritotr/lewide/blob/main/CONTRIBUTING.md">Katkı</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="fine">© LewIDE katkıcıları. MIT veya Apache-2.0 lisanslı. Veritabanı adları sahiplerinin ticari markalarıdır; LewIDE onlarla bağlantılı değildir ve onlar tarafından onaylanmamıştır.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LewIDE: ücretsiz, açık kaynaklı veritabanı istemcisi ve SQL editörü</title>
+<meta name="description" content="macOS, Windows ve Linux için ücretsiz, açık kaynaklı veritabanı istemcisi: SQL, MongoDB, Redis, vektör ve graf; verini asla görmeyen yapay zekâyla.">
+<link rel="canonical" href="{{SITE}}/tr/">
+<link rel="alternate" hreflang="en" href="{{SITE}}/">
+<link rel="alternate" hreflang="tr" href="{{SITE}}/tr/">
+<link rel="alternate" hreflang="x-default" href="{{SITE}}/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e9e9ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151718" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LewIDE">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="LewIDE: ücretsiz, açık kaynaklı veritabanı istemcisi ve SQL editörü">
+<meta property="og:description" content="İlişkisel, doküman, anahtar-değer, vektör ve graf veritabanları için tek masaüstü uygulaması; şemanı gören ama verini asla görmeyen bir yapay zekâ asistanıyla.">
+<meta property="og:url" content="{{SITE}}/tr/">
+<meta property="og:image" content="{{SITE}}/media/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="LewIDE, her veritabanı için açık kaynaklı masaüstü istemcisi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LewIDE: ücretsiz, açık kaynaklı veritabanı istemcisi ve SQL editörü">
+<meta name="twitter:description" content="İlişkisel, doküman, anahtar-değer, vektör ve graf veritabanları için tek masaüstü uygulaması; şemanı gören ama verini asla görmeyen bir yapay zekâ asistanıyla.">
+<meta name="twitter:image" content="{{SITE}}/media/social-preview.png">
+<meta name="twitter:image:alt" content="LewIDE, her veritabanı için açık kaynaklı masaüstü istemcisi">
+<link rel="preload" href="../fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/theme.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "LewIDE",
+  "description": "İlişkisel, doküman, anahtar-değer, vektör ve graf veritabanları için ücretsiz, açık kaynaklı masaüstü veritabanı istemcisi ve SQL editörü; şemayı gören ama satırları asla görmeyen bir yapay zekâ asistanıyla.",
+  "url": "{{SITE}}/tr/",
+  "image": "{{SITE}}/media/social-preview.png",
+  "screenshot": "{{SITE}}/media/screenshots/query-light.webp",
+  "applicationCategory": "DeveloperApplication",
+  "applicationSubCategory": "Veritabanı istemcisi",
+  "operatingSystem": "macOS 11 ve sonrası, Windows 10, Windows 11, Linux",
+  "softwareVersion": "0.3.0",
+  "downloadUrl": "https://github.com/peritotr/lewide/releases/latest",
+  "installUrl": "https://github.com/peritotr/lewide/releases/latest",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "license": ["https://github.com/peritotr/lewide/blob/main/LICENSE-MIT", "https://github.com/peritotr/lewide/blob/main/LICENSE-APACHE"],
+  "inLanguage": ["tr", "en"],
+  "author": { "@type": "Organization", "name": "LewIDE contributors", "url": "https://github.com/peritotr/lewide" },
+  "sameAs": ["https://github.com/peritotr/lewide"]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="LewIDE ana sayfa">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 2v27M5 26h25" stroke="currentColor" stroke-width="3.5" fill="none"/><rect x="14" y="12" width="8" height="8" fill="var(--accent)"/></svg>
+      <span class="wordmark">Lew<span>IDE</span></span>
+    </a>
+    <nav class="nav" aria-label="Ana menü">
+      <a href="databases/">Veritabanları</a>
+      <a href="./#ai">Yapay zekâ</a>
+      <a href="download/">İndir</a>
+      <a href="roadmap/">Yol haritası</a>
+    </nav>
+    <div class="tools">
+      <a class="tool" href="../" hreflang="en" lang="en" title="English">EN</a>
+      <button class="tool" id="theme-toggle" type="button" aria-label="Açık ve koyu tema arasında geç" title="Tema">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="tool" href="https://github.com/peritotr/lewide" title="GitHub'da LewIDE" aria-label="GitHub'da LewIDE">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Açık kaynak · macOS, Windows, Linux</p>
+        <h1>Çalıştığın tüm veritabanları için tek, ücretsiz uygulama</h1>
+        <p class="lead">LewIDE bir masaüstü veritabanı istemcisi ve SQL editörü. İlişkisel veritabanlarını, doküman depolarını, anahtar-değer depolarını, vektör ve graf veritabanlarını tek bir hızlı uygulamada açar. İçindeki yapay zekâ asistanı şemanı okur, verini asla görmez.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="download/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+            LewIDE'yi indir
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/peritotr/lewide">GitHub'da kaynak kod</a>
+        </div>
+        <p class="meta-line">Sürüm 0.3.0 · ücretsiz, hesap yok, telemetri yok · MIT veya Apache-2.0</p>
+      </div>
+      <div class="frame"><span class="corner"></span>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../media/screenshots/query-dark.webp">
+          <img src="../media/screenshots/query-light.webp" width="1600" height="1000" fetchpriority="high" alt="LewIDE SQL editörü: PostgreSQL'e karşı bir sorgu ve altında iki sonuç kümesi">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section id="databases" aria-labelledby="databases-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Desteklenen veritabanları</p>
+        <h2 id="databases-title">Beş tür veritabanı, her biri kendine uygun bir görünümde</h2>
+        <p class="lead">DBeaver, TablePlus, Navicat, DataGrip, MongoDB Compass, RedisInsight, Neo4j Browser ve Kibana Dev Tools arasında gidip geliyorsan, LewIDE hepsini tek yerde toplar.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="cell">
+          <span class="model-mark" aria-hidden="true"></span>
+          <h3>İlişkisel</h3>
+          <p>Düzenlenebilir veri tablosu, filtreler, yapı ve sütun değişiklikleri, içe ve dışa aktarma, sorgu planları.</p>
+          <p class="engines">PostgreSQL · CockroachDB · YugabyteDB · TimescaleDB · MySQL · MariaDB · TiDB · SQLite · SQL Server · ClickHouse · DuckDB · InfluxDB 3</p>
+        </article>
+        <article class="cell">
+          <span class="model-mark" aria-hidden="true"></span>
+          <h3>Doküman</h3>
+          <p>Dokümanlar ağaç, tablo ya da JSON olarak, yerinde düzenlenir; aggregation pipeline, Query DSL ve SQL++.</p>
+          <p class="engines">MongoDB · Elasticsearch · OpenSearch · Couchbase</p>
+        </article>
+        <article class="cell">
+          <span class="model-mark" aria-hidden="true"></span>
+          <h3>Anahtar-değer</h3>
+          <p>Her temel tür için editörleri olan bir anahtar tarayıcı, TTL ve anahtar önekleri. Anahtarlar KEYS ile değil, SCAN ile listelenir.</p>
+          <p class="engines">Redis · Valkey</p>
+        </article>
+        <article class="cell">
+          <span class="model-mark" aria-hidden="true"></span>
+          <h3>Vektör</h3>
+          <p>Vektörle, nokta kimliğiyle ya da metinle benzerlik araması; payload filtreleri, skorlar ve adlı vektörler.</p>
+          <p class="engines">Qdrant · Milvus · pgvector</p>
+        </article>
+        <article class="cell">
+          <span class="model-mark" aria-hidden="true"></span>
+          <h3>Graf</h3>
+          <p>Sürükleyip genişletebildiğin, yakınlaştırabildiğin bir graf tuvaliyle Cypher; tablo ve metin görünümleri.</p>
+          <p class="engines">Neo4j</p>
+        </article>
+        <article class="cell">
+          <span class="model-mark" aria-hidden="true"></span>
+          <h3>Sırada</h3>
+          <p>Oracle, Snowflake ve BigQuery uygulamada "henüz desteklenmiyor" olarak listeleniyor.</p>
+          <p><a href="databases/">Tüm veritabanları ve nelerde denendikleri</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Özellikler</p>
+        <h2 id="features-title">Gerçek veritabanlarında günlük iş için</h2>
+      </div>
+      <div class="grid grid-4">
+        <article class="cell"><h3>Gerçek bir SQL editörü</h3><p>Tablolarına göre tamamlama, imleçteki ifadeyi ya da hepsini çalıştırma, hatanın tam yerini gösterme, sorgu planları, biçimlendirme, kayıtlı sorgular.</p></article>
+        <article class="cell"><h3>Güvenle düzenleme</h3><p>Değişiklikler sen uygulayana kadar bekler ve tek transaction'da uygulanır; SQL önce gösterilir. Production bağlantısı her yazmadan önce onay ister.</p></article>
+        <article class="cell"><h3>Bir bakışta yapı</h3><p>Sütunlar, indeksler, iki yönlü yabancı anahtarlar, tetikleyiciler ve DDL. Sütunları ALTER TABLE yazmadan değiştir.</p></article>
+        <article class="cell"><h3>Güvenli bağlantılar</h3><p>Parolalar dosyada değil, sistemin anahtar zincirinde. Her ağ veritabanı için SSH tüneli ve TLS.</p></article>
+        <article class="cell"><h3>İçe ve dışa aktarma</h3><p>CSV, JSON ve Excel'i sütun eşleme ve önizlemeyle içe aktar; CSV, JSON, Excel ya da SQL olarak dışa aktar.</p></article>
+        <article class="cell"><h3>Dosyayla taşınan bağlantılar</h3><p>Kayıtlı bağlantıları başka bir bilgisayara taşı. Dosyada parola yoktur; ilk kullanımda sorulur.</p></article>
+        <article class="cell"><h3>Otomatik güncellemeler</h3><p>0.3.0 sürümünden itibaren uygulama imzalı güncellemeleri denetler ve yalnızca yeniden başlattığında kurar.</p></article>
+        <article class="cell"><h3>Senin için</h3><p>Türkçe ve İngilizce, açık ve koyu tema. MIT veya Apache-2.0 lisansıyla ücretsiz; hesap yok, telemetri yok.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="ai" aria-labelledby="ai-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Yapay zekâ asistanı</p>
+        <h2 id="ai-title">Şemanı okuyan, verini asla görmeyen bir yapay zekâ</h2>
+        <p class="lead">Sorguları açıkla, incele, iyileştir ya da bir veritabanı hakkında soru sor; seçtiğin sağlayıcıyla.</p>
+        <ul class="checks">
+          <li><strong>Satırlar değil, yapı:</strong> asistana ifaden ile kullandığı tablo ve sütunların adları ve türleri gönderilir, içlerindeki veri asla. Panel neyin gittiğini gösterir.</li>
+          <li><strong>Kendi anahtarın ya da yerel bir model:</strong> Anthropic, OpenAI, Gemini ya da Ollama dahil OpenAI uyumlu herhangi bir sunucu.</li>
+          <li><strong>Anahtarlar çekirdekte kalır:</strong> yapay zekâ istekleri uygulamanın Rust çekirdeğinden yapılır, API anahtarları sistemin anahtar zincirinde tutulur. Arayüz bir anahtarı kaydedebilir ama geri okuyamaz.</li>
+          <li><strong>İncelemeler satırı gösterir:</strong> bulgular editörde ilgili ifadenin yanında çıkar.</li>
+        </ul>
+        <p class="muted small">Vektör görünümündeki metin araması, seçtiğin embedding sağlayıcısına yalnızca yazdığın arama metnini gönderir; görünüm de bunu söyler.</p>
+      </div>
+      <div class="frame"><span class="corner"></span>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../media/screenshots/ai-dark.webp">
+          <img src="../media/screenshots/ai-light.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Editörün yanında bir SQL sorgusunu açıklayan yapay zekâ asistanı paneli">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenshots" aria-labelledby="screenshots-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Yakından bakış</p>
+        <h2 id="screenshots-title">Her görünüm, açık ve koyu temada</h2>
+      </div>
+      <div class="shots">
+        <figure>
+          <figcaption>Tablo verisi</figcaption>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="../media/screenshots/table-dark.webp"><img src="../media/screenshots/table-light.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Veri tablosunda bir tabloyu gezme ve düzenleme"></picture>
+        </figure>
+        <figure>
+          <figcaption>Tablo yapısı</figcaption>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="../media/screenshots/structure-dark.webp"><img src="../media/screenshots/structure-light.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Bir tablonun sütunları, anahtarları ve kısıtları"></picture>
+        </figure>
+        <figure>
+          <figcaption>Redis anahtarları</figcaption>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="../media/screenshots/keys-dark.webp"><img src="../media/screenshots/keys-light.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="JSON metin değeri gösteren Redis anahtar tarayıcısı"></picture>
+        </figure>
+        <figure>
+          <figcaption>MongoDB dokümanları</figcaption>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="../media/screenshots/documents-dark.webp"><img src="../media/screenshots/documents-light.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="BSON türleriyle ağaç olarak gösterilen MongoDB dokümanları"></picture>
+        </figure>
+        <figure>
+          <figcaption>Vektör araması</figcaption>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="../media/screenshots/vector-dark.webp"><img src="../media/screenshots/vector-light.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Skorları ve payload'larıyla Qdrant vektör araması sonuçları"></picture>
+        </figure>
+        <figure>
+          <figcaption>Graf</figcaption>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="../media/screenshots/graph-dark.webp"><img src="../media/screenshots/graph-light.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Etiketleri ve ilişkileriyle tuvale çizilmiş bir Neo4j grafı"></picture>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Sık sorulanlar</p>
+        <h2 id="faq-title">Kurmadan önce</h2>
+        <p class="lead">LewIDE genç ve hızlı ilerleyen bir proje. Neyle karşılaşacağın burada.</p>
+      </div>
+      <div class="faq">
+        <h3>Ücretsiz mi?</h3>
+        <p>Evet, tamamen; MIT veya Apache-2.0 lisanslı. Ücretli sürüm ya da hesap yok.</p>
+        <h3>Yapay zekâ asistanı verimi görüyor mu?</h3>
+        <p>Hayır. İfaden ile tablo ve sütunların adları ve türleri gönderilir, satırlar asla. Kendi API anahtarını ya da Ollama ile yerel bir modeli kullanırsın.</p>
+        <h3>Parolalarım nerede tutuluyor?</h3>
+        <p>İşletim sisteminin anahtar zincirinde: macOS'ta Anahtar Zinciri, Windows'ta Kimlik Bilgileri Yöneticisi, Linux'ta sistem anahtarlığı.</p>
+        <h3>Production veritabanında güvenli mi?</h3>
+        <p>Bağlantıyı Production olarak işaretle: pencere bunu gösterir ve her değişiklik önce onay ister.</p>
+        <h3>İlk açılışta sistemim neden uyarıyor?</h3>
+        <p>Kurulum dosyaları henüz ücretli bir geliştirici sertifikasıyla imzalı değil. macOS sürümleri ad-hoc imzalı ve Apple tarafından notarize edilmemiş. Uygulamayı nasıl açacağın <a href="download/#first-launch">indirme sayfasında</a> anlatılıyor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="open-source" aria-labelledby="open-source-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Açık kaynak</p>
+        <h2 id="open-source-title">Açıkta geliştiriliyor</h2>
+        <p>LewIDE, Tauri 2 üzerinde Rust ve TypeScript ile yazılıyor. Veritabanı trafiği, gizli bilgiler ve yapay zekâ istekleri Rust çekirdeğinde kalır; arayüz React. Her boyutta katkıya açık: bir hata bildirimi, bir çeviri, yeni bir veritabanı sürücüsü.</p>
+        <p>LewIDE, tercihine göre <a href="https://github.com/peritotr/lewide/blob/main/LICENSE-MIT">MIT</a> ya da <a href="https://github.com/peritotr/lewide/blob/main/LICENSE-APACHE">Apache License 2.0</a> lisansıyla kullanılabilir.</p>
+      </div>
+      <div class="cta">
+        <div class="actions">
+          <a class="btn btn-primary" href="download/">LewIDE'yi indir</a>
+          <a class="btn btn-secondary" href="roadmap/">Yol haritasına bak</a>
+        </div>
+        <p class="muted">Kendin derlemek için <a href="https://github.com/peritotr/lewide/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> dosyasını oku; yeni sürümlerden haberdar olmak için depoya yıldız ver.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="./" aria-label="LewIDE ana sayfa">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 2v27M5 26h25" stroke="currentColor" stroke-width="3.5" fill="none"/><rect x="14" y="12" width="8" height="8" fill="var(--accent)"/></svg>
+          <span class="wordmark">Lew<span>IDE</span></span>
+        </a>
+        <p>Her veritabanı için ücretsiz, açık kaynaklı bir masaüstü istemcisi.</p>
+      </div>
+      <nav aria-label="Site">
+        <h2>Site</h2>
+        <ul>
+          <li><a href="databases/">Veritabanları</a></li>
+          <li><a href="download/">İndir</a></li>
+          <li><a href="roadmap/">Yol haritası</a></li>
+          <li><a href="../" hreflang="en" lang="en">English</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Proje">
+        <h2>Proje</h2>
+        <ul>
+          <li><a href="https://github.com/peritotr/lewide">GitHub</a></li>
+          <li><a href="https://github.com/peritotr/lewide/releases">Sürümler</a></li>
+          <li><a href="https://github.com/peritotr/lewide/issues">Hata bildirimleri</a></li>
+          <li><a href="https://github.com/peritotr/lewide/blob/main/CONTRIBUTING.md">Katkı</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="fine">© LewIDE katkıcıları. MIT veya Apache-2.0 lisanslı. Veritabanı adları sahiplerinin ticari markalarıdır; LewIDE onlarla bağlantılı değildir ve onlar tarafından onaylanmamıştır.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LewIDE: free, open-source database client and SQL editor</title>
+<meta name="description" content="Free, open-source database client for macOS, Windows and Linux: SQL, MongoDB, Redis, vector and graph databases, with an AI that never sees your rows.">
+<link rel="canonical" href="{{SITE}}/">
+<link rel="alternate" hreflang="en" href="{{SITE}}/">
+<link rel="alternate" hreflang="tr" href="{{SITE}}/tr/">
+<link rel="alternate" hreflang="x-default" href="{{SITE}}/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e9e9ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151718" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LewIDE">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:title" content="LewIDE: free, open-source database client and SQL editor">
+<meta property="og:description" content="One desktop app for relational, document, key-value, vector and graph databases, with an AI assistant that sees your schema, never your rows.">
+<meta property="og:url" content="{{SITE}}/">
+<meta property="og:image" content="{{SITE}}/media/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="LewIDE, the open-source desktop client for every database">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LewIDE: free, open-source database client and SQL editor">
+<meta name="twitter:description" content="One desktop app for relational, document, key-value, vector and graph databases, with an AI assistant that sees your schema, never your rows.">
+<meta name="twitter:image" content="{{SITE}}/media/social-preview.png">
+<meta name="twitter:image:alt" content="LewIDE, the open-source desktop client for every database">
+<link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "LewIDE",
+  "description": "Free, open-source desktop database client and SQL editor for relational, document, key-value, vector and graph databases, with an AI assistant that sees the schema, never the rows.",
+  "url": "{{SITE}}/",
+  "image": "{{SITE}}/media/social-preview.png",
+  "screenshot": "{{SITE}}/media/screenshots/query-light.webp",
+  "applicationCategory": "DeveloperApplication",
+  "applicationSubCategory": "Database client",
+  "operatingSystem": "macOS 11 or later, Windows 10, Windows 11, Linux",
+  "softwareVersion": "0.3.0",
+  "downloadUrl": "https://github.com/peritotr/lewide/releases/latest",
+  "installUrl": "https://github.com/peritotr/lewide/releases/latest",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "license": ["https://github.com/peritotr/lewide/blob/main/LICENSE-MIT", "https://github.com/peritotr/lewide/blob/main/LICENSE-APACHE"],
+  "inLanguage": ["en", "tr"],
+  "author": { "@type": "Organization", "name": "LewIDE contributors", "url": "https://github.com/peritotr/lewide" },
+  "sameAs": ["https://github.com/peritotr/lewide"]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="LewIDE home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 2v27M5 26h25" stroke="currentColor" stroke-width="3.5" fill="none"/><rect x="14" y="12" width="8" height="8" fill="var(--accent)"/></svg>
+      <span class="wordmark">Lew<span>IDE</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="databases/">Databases</a>
+      <a href="./#ai">AI assistant</a>
+      <a href="download/">Download</a>
+      <a href="roadmap/">Roadmap</a>
+    </nav>
+    <div class="tools">
+      <a class="tool" href="tr/" hreflang="tr" lang="tr" title="Türkçe">TR</a>
+      <button class="tool" id="theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Theme">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="tool" href="https://github.com/peritotr/lewide" title="LewIDE on GitHub" aria-label="LewIDE on GitHub">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Open source · macOS, Windows, Linux</p>
+        <h1>One free app for every database you work with</h1>
+        <p class="lead">LewIDE is a desktop database client and SQL editor. It opens relational databases, document stores, key-value stores, vector databases and graph databases in one fast app, with an AI assistant that reads your schema but never your rows.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="download/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+            Download LewIDE
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/peritotr/lewide">Source on GitHub</a>
+        </div>
+        <p class="meta-line">Version 0.3.0 · free, no account, no telemetry · MIT or Apache-2.0</p>
+      </div>
+      <div class="frame"><span class="corner"></span>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="media/screenshots/query-dark.webp">
+          <img src="media/screenshots/query-light.webp" width="1600" height="1000" fetchpriority="high" alt="The LewIDE SQL editor with a query against PostgreSQL and two result sets below it">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section id="databases" aria-labelledby="databases-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Supported databases</p>
+        <h2 id="databases-title">Five kinds of database, each in a view made for it</h2>
+        <p class="lead">If you switch between DBeaver, TablePlus, Navicat, DataGrip, MongoDB Compass, RedisInsight, Neo4j Browser and Kibana Dev Tools, LewIDE puts them in one place.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="cell">
+          <span class="model-mark" aria-hidden="true"></span>
+          <h3>Relational</h3>
+          <p>A data grid with editing, filters, structure and column changes, import, export and query plans.</p>
+          <p class="engines">PostgreSQL · CockroachDB · YugabyteDB · TimescaleDB · MySQL · MariaDB · TiDB · SQLite · SQL Server · ClickHouse · DuckDB · InfluxDB 3</p>
+        </article>
+        <article class="cell">
+          <span class="model-mark" aria-hidden="true"></span>
+          <h3>Document</h3>
+          <p>Documents as a tree, a table or JSON, edited in place; aggregation pipelines, Query DSL and SQL++.</p>
+          <p class="engines">MongoDB · Elasticsearch · OpenSearch · Couchbase</p>
+        </article>
+        <article class="cell">
+          <span class="model-mark" aria-hidden="true"></span>
+          <h3>Key-value</h3>
+          <p>A key browser with editors for every core type, TTLs and key prefixes. Keys are listed with SCAN, never KEYS.</p>
+          <p class="engines">Redis · Valkey</p>
+        </article>
+        <article class="cell">
+          <span class="model-mark" aria-hidden="true"></span>
+          <h3>Vector</h3>
+          <p>Similarity search by vector, by point or by text, with payload filters, scores and named vectors.</p>
+          <p class="engines">Qdrant · Milvus · pgvector</p>
+        </article>
+        <article class="cell">
+          <span class="model-mark" aria-hidden="true"></span>
+          <h3>Graph</h3>
+          <p>Cypher with a graph canvas you can drag, expand and zoom, plus table and text views.</p>
+          <p class="engines">Neo4j</p>
+        </article>
+        <article class="cell">
+          <span class="model-mark" aria-hidden="true"></span>
+          <h3>Coming next</h3>
+          <p>Oracle, Snowflake and BigQuery are listed in the app as not supported yet.</p>
+          <p><a href="databases/">Every database and what was tested</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Features</p>
+        <h2 id="features-title">Built for daily work on real databases</h2>
+      </div>
+      <div class="grid grid-4">
+        <article class="cell"><h3>A real SQL editor</h3><p>Completion for your tables, run the statement under the cursor or all of them, errors pointed at the exact place, query plans, formatting, saved queries.</p></article>
+        <article class="cell"><h3>Edits you can trust</h3><p>Changes stay pending until you apply them in one transaction, with the SQL shown first. A Production connection asks before every write.</p></article>
+        <article class="cell"><h3>Structure at a glance</h3><p>Columns, indexes, foreign keys both ways, triggers and the DDL. Change columns without writing ALTER TABLE by hand.</p></article>
+        <article class="cell"><h3>Secure connections</h3><p>Passwords in the system keychain, never in a file. SSH tunnels and TLS for every network database.</p></article>
+        <article class="cell"><h3>Import and export</h3><p>Import CSV, JSON and Excel with a column mapping and a preview; export to CSV, JSON, Excel or SQL.</p></article>
+        <article class="cell"><h3>Connections in a file</h3><p>Move saved connections to another machine. The file never holds passwords; they are asked for on first use.</p></article>
+        <article class="cell"><h3>Automatic updates</h3><p>From version 0.3.0 the app checks for signed updates and installs them only when you restart.</p></article>
+        <article class="cell"><h3>Yours to use</h3><p>English and Turkish, light and dark themes. Free under MIT or Apache-2.0, with no account and no telemetry.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="ai" aria-labelledby="ai-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">AI assistant</p>
+        <h2 id="ai-title">An AI that reads your schema, never your rows</h2>
+        <p class="lead">Explain, review and optimize queries, or ask questions about a database, with the provider you choose.</p>
+        <ul class="checks">
+          <li><strong>Structure, not rows:</strong> the assistant is sent your statement and the names and types of the tables and columns it uses, never the data in them. The panel shows what is sent.</li>
+          <li><strong>Your own key or a local model:</strong> Anthropic, OpenAI, Gemini or any OpenAI-compatible server, Ollama included.</li>
+          <li><strong>Keys stay in the core:</strong> AI requests are made by the app's Rust core, and API keys are kept in the system keychain. The interface can set a key but never read it back.</li>
+          <li><strong>Reviews point at lines:</strong> findings appear in the editor next to the statement they are about.</li>
+        </ul>
+        <p class="muted small">Text search in the vector view sends only the typed search text to the embedding provider you pick, and the view says so.</p>
+      </div>
+      <div class="frame"><span class="corner"></span>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="media/screenshots/ai-dark.webp">
+          <img src="media/screenshots/ai-light.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The AI assistant panel explaining a SQL query, next to the editor">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenshots" aria-labelledby="screenshots-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">A closer look</p>
+        <h2 id="screenshots-title">Every view, in light and dark</h2>
+      </div>
+      <div class="shots">
+        <figure>
+          <figcaption>Table data</figcaption>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="media/screenshots/table-dark.webp"><img src="media/screenshots/table-light.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Browsing and editing a table in the data grid"></picture>
+        </figure>
+        <figure>
+          <figcaption>Table structure</figcaption>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="media/screenshots/structure-dark.webp"><img src="media/screenshots/structure-light.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Columns, keys and constraints of a table"></picture>
+        </figure>
+        <figure>
+          <figcaption>Redis keys</figcaption>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="media/screenshots/keys-dark.webp"><img src="media/screenshots/keys-light.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Redis key browser showing a JSON string value"></picture>
+        </figure>
+        <figure>
+          <figcaption>MongoDB documents</figcaption>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="media/screenshots/documents-dark.webp"><img src="media/screenshots/documents-light.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="MongoDB documents shown as a tree with their BSON types"></picture>
+        </figure>
+        <figure>
+          <figcaption>Vector search</figcaption>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="media/screenshots/vector-dark.webp"><img src="media/screenshots/vector-light.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Qdrant vector search results with scores and payloads"></picture>
+        </figure>
+        <figure>
+          <figcaption>Graph</figcaption>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="media/screenshots/graph-dark.webp"><img src="media/screenshots/graph-light.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="A Neo4j graph drawn on a canvas with labels and relationships"></picture>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Before you install</h2>
+        <p class="lead">LewIDE is young and moving fast. Here is what to expect.</p>
+      </div>
+      <div class="faq">
+        <h3>Is it free?</h3>
+        <p>Yes, completely, under the MIT or Apache-2.0 licence. There is no paid edition and no account.</p>
+        <h3>Does the AI assistant see my data?</h3>
+        <p>No. It is sent your statement and the names and types of your tables and columns, never the rows. You bring your own API key, or use a local model through Ollama.</p>
+        <h3>Where are my passwords kept?</h3>
+        <p>In your operating system's keychain: Keychain on macOS, Credential Manager on Windows, the system keyring on Linux.</p>
+        <h3>Is it safe on a production database?</h3>
+        <p>Mark the connection as Production: the window shows it, and every change asks for confirmation first.</p>
+        <h3>Why does my system warn me on first launch?</h3>
+        <p>The installers are not signed with a paid developer certificate yet. macOS builds are ad-hoc signed and not notarized. The <a href="download/#first-launch">download page</a> says how to open the app.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="open-source" aria-labelledby="open-source-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Open source</p>
+        <h2 id="open-source-title">Built in the open</h2>
+        <p>LewIDE is written in Rust and TypeScript on Tauri 2. Database traffic, secrets and AI requests stay in the Rust core; the interface is React. Contributions of every size are welcome: a bug report, a translation, a new database driver.</p>
+        <p>LewIDE is licensed under either the <a href="https://github.com/peritotr/lewide/blob/main/LICENSE-MIT">MIT licence</a> or the <a href="https://github.com/peritotr/lewide/blob/main/LICENSE-APACHE">Apache License 2.0</a>, at your option.</p>
+      </div>
+      <div class="cta">
+        <div class="actions">
+          <a class="btn btn-primary" href="download/">Download LewIDE</a>
+          <a class="btn btn-secondary" href="roadmap/">See the roadmap</a>
+        </div>
+        <p class="muted">Read <a href="https://github.com/peritotr/lewide/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> to build it yourself, or star the repository to hear about new releases.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="./" aria-label="LewIDE home">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 2v27M5 26h25" stroke="currentColor" stroke-width="3.5" fill="none"/><rect x="14" y="12" width="8" height="8" fill="var(--accent)"/></svg>
+          <span class="wordmark">Lew<span>IDE</span></span>
+        </a>
+        <p>A free, open-source desktop client for every database.</p>
+      </div>
+      <nav aria-label="Site">
+        <h2>Site</h2>
+        <ul>
+          <li><a href="databases/">Databases</a></li>
+          <li><a href="download/">Download</a></li>
+          <li><a href="roadmap/">Roadmap</a></li>
+          <li><a href="tr/" hreflang="tr" lang="tr">Türkçe</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Project">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/peritotr/lewide">GitHub</a></li>
+          <li><a href="https://github.com/peritotr/lewide/releases">Releases</a></li>
+          <li><a href="https://github.com/peritotr/lewide/issues">Issues</a></li>
+          <li><a href="https://github.com/peritotr/lewide/blob/main/CONTRIBUTING.md">Contributing</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="fine">© LewIDE contributors. Licensed under MIT or Apache-2.0. Database names are trademarks of their owners; LewIDE is not affiliated with or endorsed by them.</p>
+  </div>
+</footer>
+</body>
+</html>

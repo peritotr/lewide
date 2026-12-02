@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap: what works today and what comes next | LewIDE</title>
+<meta name="description" content="The LewIDE roadmap: the databases supported today, the next connectors (Oracle, Snowflake, BigQuery), signed installers, mobile apps and what is not planned yet.">
+<link rel="canonical" href="{{SITE}}/roadmap/">
+<link rel="alternate" hreflang="en" href="{{SITE}}/roadmap/">
+<link rel="alternate" hreflang="tr" href="{{SITE}}/tr/roadmap/">
+<link rel="alternate" hreflang="x-default" href="{{SITE}}/roadmap/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e9e9ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151718" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LewIDE">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:title" content="LewIDE roadmap">
+<meta property="og:description" content="What works today, what comes next and what is not planned yet in the open-source LewIDE database client.">
+<meta property="og:url" content="{{SITE}}/roadmap/">
+<meta property="og:image" content="{{SITE}}/media/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="LewIDE, the open-source desktop client for every database">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LewIDE roadmap">
+<meta name="twitter:description" content="What works today, what comes next and what is not planned yet in the open-source LewIDE database client.">
+<meta name="twitter:image" content="{{SITE}}/media/social-preview.png">
+<meta name="twitter:image:alt" content="LewIDE, the open-source desktop client for every database">
+<link rel="preload" href="../fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="LewIDE home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 2v27M5 26h25" stroke="currentColor" stroke-width="3.5" fill="none"/><rect x="14" y="12" width="8" height="8" fill="var(--accent)"/></svg>
+      <span class="wordmark">Lew<span>IDE</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../databases/">Databases</a>
+      <a href="../#ai">AI assistant</a>
+      <a href="../download/">Download</a>
+      <a href="./" aria-current="page">Roadmap</a>
+    </nav>
+    <div class="tools">
+      <a class="tool" href="../tr/roadmap/" hreflang="tr" lang="tr" title="Türkçe">TR</a>
+      <button class="tool" id="theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Theme">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="tool" href="https://github.com/peritotr/lewide" title="LewIDE on GitHub" aria-label="LewIDE on GitHub">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <p class="eyebrow">Roadmap</p>
+    <h1>What works today, and what comes next</h1>
+    <p class="lead">LewIDE runs on macOS, Windows and Linux today; mobile comes last. This page changes as work lands. The <a href="https://github.com/peritotr/lewide/blob/main/ROADMAP.md">roadmap in the repository</a> is the working copy.</p>
+  </div>
+
+  <section aria-labelledby="today">
+    <div class="wrap">
+      <h2 id="today">Where it stands</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Database</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">PostgreSQL, CockroachDB, YugabyteDB</th><td><span class="status status-ok">Supported</span></td><td class="small">Browse, edit rows in a transaction, filter, change columns, import, export</td></tr>
+            <tr><th scope="row">TimescaleDB</th><td><span class="status status-ok">Supported</span></td><td class="small">Hypertables open like tables; chunk and policy views not built</td></tr>
+            <tr><th scope="row">MySQL, MariaDB, TiDB</th><td><span class="status status-ok">Supported</span></td><td class="small">Same views as PostgreSQL</td></tr>
+            <tr><th scope="row">SQLite</th><td><span class="status status-ok">Supported</span></td><td class="small">Local files</td></tr>
+            <tr><th scope="row">DuckDB</th><td><span class="status status-ok">Supported</span></td><td class="small">Built into the app; editing and column changes</td></tr>
+            <tr><th scope="row">SQL Server</th><td><span class="status status-ok">Supported</span></td><td class="small">Column changes, query plans, Stop, named instances; Windows sign-in not built</td></tr>
+            <tr><th scope="row">ClickHouse</th><td><span class="status status-ok">Supported</span></td><td class="small">Read-only grid by design; columns changed from the structure view</td></tr>
+            <tr><th scope="row">InfluxDB 3</th><td><span class="status status-ok">Supported</span></td><td class="small">SQL over time series; read-only</td></tr>
+            <tr><th scope="row">Redis, Valkey</th><td><span class="status status-ok">Supported</span></td><td class="small">Editors for every core type, key prefixes, TLS</td></tr>
+            <tr><th scope="row">MongoDB</th><td><span class="status status-ok">Supported</span></td><td class="small">Tree, table or JSON; in-place edits; aggregation pipelines</td></tr>
+            <tr><th scope="row">Elasticsearch, OpenSearch</th><td><span class="status status-ok">Supported</span></td><td class="small">Query DSL, field shorthand or query string; edits; Dev Tools requests</td></tr>
+            <tr><th scope="row">Couchbase</th><td><span class="status status-ok">Supported</span></td><td class="small">Documents by bucket and collection; SQL++ in query tabs</td></tr>
+            <tr><th scope="row">Qdrant, Milvus, pgvector</th><td><span class="status status-ok">Supported</span></td><td class="small">Vector search with filters; Qdrant and Milvus read-only</td></tr>
+            <tr><th scope="row">Neo4j</th><td><span class="status status-ok">Supported</span></td><td class="small">Graph canvas, table and text views; Cypher with Explain, Format and Save</td></tr>
+            <tr><th scope="row">Oracle, Snowflake, BigQuery</th><td><span class="status status-next">Next</span></td><td class="small">Listed in the app as not supported yet</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="next">
+    <div class="wrap">
+      <div class="grid grid-3">
+        <article class="cell">
+          <h2 id="next" class="h-card">Next</h2>
+          <ul class="checks">
+            <li><strong>Connectors:</strong> Oracle, Snowflake and BigQuery, agreed one at a time.</li>
+            <li><strong>AI chat:</strong> choosing which tables are sent when a schema is too large.</li>
+            <li><strong>Release:</strong> signed and notarized installers for macOS and Windows.</li>
+          </ul>
+        </article>
+        <article class="cell">
+          <h2 class="h-card">Later</h2>
+          <ul class="checks">
+            <li>iOS and Android, for the drivers that build without a native library.</li>
+            <li>More languages for the interface.</li>
+          </ul>
+        </article>
+        <article class="cell">
+          <h2 class="h-card">Not planned yet</h2>
+          <p>Cluster administration, schema migration tooling and visual query builders are out of scope for now. Suggestions are welcome as <a href="https://github.com/peritotr/lewide/issues">issues</a>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="releases">
+    <div class="wrap">
+      <h2 id="releases">Releases</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Version</th><th scope="col">Published</th><th scope="col">Highlights</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="https://github.com/peritotr/lewide/releases/tag/v0.3.0">0.3.0</a></th><td class="small">24 November 2026</td><td class="small">Automatic updates, column changes on ClickHouse, triggers, MongoDB aggregation, AI review findings</td></tr>
+            <tr><th scope="row"><a href="https://github.com/peritotr/lewide/releases/tag/v0.2.1">0.2.1</a></th><td class="small">23 November 2026</td><td class="small">No update check: install 0.3.0 by hand once</td></tr>
+            <tr><th scope="row"><a href="https://github.com/peritotr/lewide/releases/tag/v0.1.0">0.1.0</a></th><td class="small">23 November 2026</td><td class="small">First public release</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../" aria-label="LewIDE home">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 2v27M5 26h25" stroke="currentColor" stroke-width="3.5" fill="none"/><rect x="14" y="12" width="8" height="8" fill="var(--accent)"/></svg>
+          <span class="wordmark">Lew<span>IDE</span></span>
+        </a>
+        <p>A free, open-source desktop client for every database.</p>
+      </div>
+      <nav aria-label="Site">
+        <h2>Site</h2>
+        <ul>
+          <li><a href="../databases/">Databases</a></li>
+          <li><a href="../download/">Download</a></li>
+          <li><a href="./">Roadmap</a></li>
+          <li><a href="../tr/roadmap/" hreflang="tr" lang="tr">Türkçe</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Project">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/peritotr/lewide">GitHub</a></li>
+          <li><a href="https://github.com/peritotr/lewide/releases">Releases</a></li>
+          <li><a href="https://github.com/peritotr/lewide/issues">Issues</a></li>
+          <li><a href="https://github.com/peritotr/lewide/blob/main/CONTRIBUTING.md">Contributing</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="fine">© LewIDE contributors. Licensed under MIT or Apache-2.0. Database names are trademarks of their owners; LewIDE is not affiliated with or endorsed by them.</p>
+  </div>
+</footer>
+</body>
+</html>

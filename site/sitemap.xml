@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>{{SITE}}/</loc>
+    <lastmod>{{LASTMOD}}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{SITE}}/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="{{SITE}}/tr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{SITE}}/"/>
+  </url>
+  <url>
+    <loc>{{SITE}}/tr/</loc>
+    <lastmod>{{LASTMOD}}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{SITE}}/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="{{SITE}}/tr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{SITE}}/"/>
+  </url>
+  <url>
+    <loc>{{SITE}}/databases/</loc>
+    <lastmod>{{LASTMOD}}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{SITE}}/databases/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="{{SITE}}/tr/databases/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{SITE}}/databases/"/>
+  </url>
+  <url>
+    <loc>{{SITE}}/tr/databases/</loc>
+    <lastmod>{{LASTMOD}}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{SITE}}/databases/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="{{SITE}}/tr/databases/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{SITE}}/databases/"/>
+  </url>
+  <url>
+    <loc>{{SITE}}/download/</loc>
+    <lastmod>{{LASTMOD}}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{SITE}}/download/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="{{SITE}}/tr/download/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{SITE}}/download/"/>
+  </url>
+  <url>
+    <loc>{{SITE}}/tr/download/</loc>
+    <lastmod>{{LASTMOD}}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{SITE}}/download/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="{{SITE}}/tr/download/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{SITE}}/download/"/>
+  </url>
+  <url>
+    <loc>{{SITE}}/roadmap/</loc>
+    <lastmod>{{LASTMOD}}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{SITE}}/roadmap/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="{{SITE}}/tr/roadmap/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{SITE}}/roadmap/"/>
+  </url>
+  <url>
+    <loc>{{SITE}}/tr/roadmap/</loc>
+    <lastmod>{{LASTMOD}}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{SITE}}/roadmap/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="{{SITE}}/tr/roadmap/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{SITE}}/roadmap/"/>
+  </url>
+</urlset>

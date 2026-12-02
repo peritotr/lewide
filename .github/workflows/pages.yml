@@ -1,0 +1,51 @@
+name: Website
+
+# Publishes the project website (site/) to GitHub Pages. It needs Pages switched on
+# with "GitHub Actions" as the source (Settings → Pages); until then the deploy job
+# fails and nothing else is affected.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "docs/assets/screenshots/**"
+      - "docs/assets/social-preview.png"
+      - "scripts/site-build.sh"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time; a newer push replaces a queued one but never cancels
+# a deployment that has started.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The sitemap's lastmod comes from the last commit that touched site/.
+          fetch-depth: 0
+      - name: Assemble the site
+        run: scripts/site-build.sh "$RUNNER_TEMP/site"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
