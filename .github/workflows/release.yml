@@ -212,6 +212,27 @@ jobs:
           prerelease: false
           releaseBody: ${{ env.RELEASE_BODY }}
 
+      # Tauri notarizes and staples the app, but not the disk image around it.
+      # Notarizing the image too lets Gatekeeper accept the download itself.
+      # The updater uses the .app.tar.gz, so replacing the .dmg leaves its .sig valid.
+      - name: Notarize the disk image
+        if: runner.os == 'macOS' && env.NOTARIZED == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          dmg=$(find target src-tauri/target -maxdepth 5 -type f -path "*/${{ matrix.target }}/release/bundle/dmg/*.dmg" 2>/dev/null | head -n 1 || true)
+          if [ -z "$dmg" ]; then echo "::error::No .dmg found"; exit 1; fi
+          if [ -n "${APPLE_API_KEY_PATH:-}" ]; then
+            xcrun notarytool submit "$dmg" --key "$APPLE_API_KEY_PATH" --key-id "$APPLE_API_KEY" --issuer "$APPLE_API_ISSUER" --wait
+          else
+            xcrun notarytool submit "$dmg" --apple-id "$APPLE_ID" --password "$APPLE_PASSWORD" --team-id "$APPLE_TEAM_ID" --wait
+          fi
+          # Stapling fails unless Apple accepted the image, which stops the job.
+          xcrun stapler staple "$dmg"
+          gh release upload "${{ github.ref_name }}" "$dmg" --clobber
+          echo "DMG_PATH=$dmg" >> "$GITHUB_ENV"
+
       # Stops the job before a badly signed build can be published from the draft.
       - name: Check the macOS signature
         if: runner.os == 'macOS' && env.CODE_SIGNED == 'true'
@@ -228,6 +249,8 @@ jobs:
           if [ "$NOTARIZED" = "true" ]; then
             xcrun stapler validate "$app"
             spctl -a -vv -t exec "$app"
+            xcrun stapler validate "$DMG_PATH"
+            spctl -a -vv -t open --context context:primary-signature "$DMG_PATH"
           fi
 
       - name: Check the Windows signatures
