@@ -3,6 +3,24 @@ name: Release
 # Pushing a tag such as v0.1.0 builds the installers for every system and
 # attaches them to a draft release with that name. The draft is published by
 # hand after the installers have been checked.
+#
+# Code signing is switched on by repository secrets, and only where they exist,
+# so forks and repositories without them still build (ad-hoc signed on macOS,
+# unsigned on Windows):
+#
+# macOS, Developer ID signing:
+#   APPLE_CERTIFICATE           the "Developer ID Application" .p12, base64 (openssl base64 -A -in cert.p12)
+#   APPLE_CERTIFICATE_PASSWORD  the .p12 export password
+#   APPLE_SIGNING_IDENTITY      e.g. "Developer ID Application: Name (TEAMID)"
+# macOS notarization, either an App Store Connect API key (preferred):
+#   APPLE_API_ISSUER, APPLE_API_KEY (the key id), APPLE_API_KEY_P8 (the .p8 file's text)
+# or an Apple ID:
+#   APPLE_ID, APPLE_PASSWORD (an app-specific password), APPLE_TEAM_ID
+# Windows, SSL.com eSigner cloud signing (scripts/sign-windows.ps1):
+#   ES_USERNAME, ES_PASSWORD, ES_CREDENTIAL_ID, ES_TOTP_SECRET
+#
+# Update signing (TAURI_SIGNING_PRIVATE_KEY) is separate and always on: Tauri
+# writes the .sig files after code signing, so they match the signed files.
 on:
   push:
     tags: ["v*"]
@@ -40,6 +58,128 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
 
+      # Variables are written only when their secrets exist: an empty
+      # APPLE_CERTIFICATE or APPLE_ID would make Tauri try, and fail, to sign.
+      - name: Prepare macOS code signing
+        if: runner.os == 'macOS'
+        shell: bash
+        env:
+          CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          API_KEY: ${{ secrets.APPLE_API_KEY }}
+          API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          ID: ${{ secrets.APPLE_ID }}
+          PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          if [ -z "$CERTIFICATE" ] || [ -z "$SIGNING_IDENTITY" ]; then
+            echo "No Developer ID certificate: the build is ad-hoc signed and not notarized."
+            exit 0
+          fi
+          # tauri.conf.json keeps "-" (ad-hoc) for local and fork builds; this
+          # build's identity is given as an extra config file.
+          jq -n --arg id "$SIGNING_IDENTITY" '{bundle: {macOS: {signingIdentity: $id}}}' \
+            > "$RUNNER_TEMP/signing.conf.json"
+          {
+            echo "APPLE_CERTIFICATE=$CERTIFICATE"
+            echo "APPLE_CERTIFICATE_PASSWORD=$CERTIFICATE_PASSWORD"
+            echo "APPLE_SIGNING_IDENTITY=$SIGNING_IDENTITY"
+            echo "SIGNING_ARGS=--config $RUNNER_TEMP/signing.conf.json"
+            echo "CODE_SIGNED=true"
+          } >> "$GITHUB_ENV"
+          if [ -n "$API_KEY_P8" ] && [ -n "$API_ISSUER" ] && [ -n "$API_KEY" ]; then
+            # Tauri reads the key from a file, not from a variable.
+            key_path="$RUNNER_TEMP/AuthKey_$API_KEY.p8"
+            printf '%s\n' "$API_KEY_P8" > "$key_path"
+            {
+              echo "APPLE_API_ISSUER=$API_ISSUER"
+              echo "APPLE_API_KEY=$API_KEY"
+              echo "APPLE_API_KEY_PATH=$key_path"
+              echo "NOTARIZED=true"
+            } >> "$GITHUB_ENV"
+          elif [ -n "$ID" ] && [ -n "$PASSWORD" ] && [ -n "$TEAM_ID" ]; then
+            {
+              echo "APPLE_ID=$ID"
+              echo "APPLE_PASSWORD=$PASSWORD"
+              echo "APPLE_TEAM_ID=$TEAM_ID"
+              echo "NOTARIZED=true"
+            } >> "$GITHUB_ENV"
+          else
+            echo "::warning::Signed with Developer ID but not notarized: Gatekeeper will still block the app. Add the App Store Connect API key or Apple ID secrets."
+          fi
+
+      - name: Prepare Windows code signing
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          ES_USERNAME: ${{ secrets.ES_USERNAME }}
+          ES_PASSWORD: ${{ secrets.ES_PASSWORD }}
+          ES_CREDENTIAL_ID: ${{ secrets.ES_CREDENTIAL_ID }}
+          ES_TOTP_SECRET: ${{ secrets.ES_TOTP_SECRET }}
+        run: |
+          if (-not $env:ES_USERNAME -or -not $env:ES_PASSWORD -or -not $env:ES_CREDENTIAL_ID -or -not $env:ES_TOTP_SECRET) {
+            Write-Output "No eSigner credentials: the installers are not code-signed."
+            exit 0
+          }
+          # SSL.com's CodeSignTool, which signs through eSigner's cloud key.
+          $dir = Join-Path $env:RUNNER_TEMP "CodeSignTool"
+          $zip = "$dir.zip"
+          Invoke-WebRequest -Uri "https://www.ssl.com/download/codesigntool-for-windows/" -OutFile $zip
+          Expand-Archive -Path $zip -DestinationPath $dir
+          $bat = Get-ChildItem -Path $dir -Recurse -Filter "CodeSignTool.bat" | Select-Object -First 1
+          if (-not $bat) { throw "CodeSignTool.bat is not in the downloaded archive" }
+          # Tauri runs the sign command on the app, the NSIS installer and its
+          # parts, and the MSI, before it writes the update signatures.
+          $script = Join-Path $env:GITHUB_WORKSPACE "scripts/sign-windows.ps1"
+          $config = @{ bundle = @{ windows = @{ signCommand = @{
+            cmd = "pwsh"
+            args = @("-NoProfile", "-NonInteractive", "-File", $script, "%1")
+          } } } }
+          $configPath = Join-Path $env:RUNNER_TEMP "signing.conf.json"
+          $config | ConvertTo-Json -Depth 6 | Set-Content -Path $configPath -Encoding utf8
+          @(
+            "CODESIGNTOOL_DIR=$($bat.DirectoryName)"
+            "ES_USERNAME=$env:ES_USERNAME"
+            "ES_PASSWORD=$env:ES_PASSWORD"
+            "ES_CREDENTIAL_ID=$env:ES_CREDENTIAL_ID"
+            "ES_TOTP_SECRET=$env:ES_TOTP_SECRET"
+            "SIGNING_ARGS=--config $configPath"
+            "CODE_SIGNED=true"
+          ) | Add-Content -Path $env:GITHUB_ENV
+
+      # The same text is given by every job; the first to create the release sets it.
+      - name: Write release notes
+        shell: bash
+        env:
+          MAC_SIGNED: ${{ secrets.APPLE_CERTIFICATE != '' && secrets.APPLE_SIGNING_IDENTITY != '' && (secrets.APPLE_API_KEY_P8 != '' || secrets.APPLE_ID != '') }}
+          WINDOWS_SIGNED: ${{ secrets.ES_USERNAME != '' && secrets.ES_CREDENTIAL_ID != '' }}
+        run: |
+          {
+            echo "RELEASE_BODY<<LEWIDE_RELEASE_BODY"
+            echo "Download the installer for your system below."
+            echo
+            echo "| System | File |"
+            echo "|---|---|"
+            echo "| macOS, Apple silicon (M1 and later) | \`LewIDE_…_aarch64.dmg\` |"
+            echo "| macOS, Intel | \`LewIDE_…_x64.dmg\` |"
+            echo "| Windows | \`LewIDE_…_x64-setup.exe\` (or the \`.msi\`) |"
+            echo "| Linux | \`.AppImage\`, \`.deb\` (Debian, Ubuntu) or \`.rpm\` (Fedora, openSUSE) |"
+            echo
+            if [ "$MAC_SIGNED" = "true" ]; then
+              echo "- **macOS:** signed with a Developer ID certificate and notarized by Apple; it opens without a warning."
+            else
+              echo "- **macOS:** not signed with a Developer ID certificate, so macOS warns on first launch: open the app once, then System Settings → Privacy & Security → \"Open Anyway\"."
+            fi
+            if [ "$WINDOWS_SIGNED" = "true" ]; then
+              echo "- **Windows:** the installers are code-signed. SmartScreen may still warn for a new release until it has been downloaded often enough; choose More info → Run anyway."
+            else
+              echo "- **Windows:** the installers are not code-signed, so SmartScreen shows \"Windows protected your PC\"; choose More info → Run anyway."
+            fi
+            echo "LEWIDE_RELEASE_BODY"
+          } >> "$GITHUB_ENV"
+
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -64,22 +204,44 @@ jobs:
           # latest.json, which the app reads to learn about a new version.
           includeUpdaterJson: true
           tauriScript: pnpm tauri
-          args: --target ${{ matrix.target }}
+          # SIGNING_ARGS is empty unless a signing step above set it.
+          args: --target ${{ matrix.target }} ${{ env.SIGNING_ARGS }}
           tagName: ${{ github.ref_name }}
           releaseName: LewIDE ${{ github.ref_name }}
           releaseDraft: true
           prerelease: false
-          releaseBody: |
-            Download the installer for your system below.
+          releaseBody: ${{ env.RELEASE_BODY }}
 
-            | System | File |
-            |---|---|
-            | macOS, Apple silicon (M1 and later) | `LewIDE_…_aarch64.dmg` |
-            | macOS, Intel | `LewIDE_…_x64.dmg` |
-            | Windows | `LewIDE_…_x64-setup.exe` (or the `.msi`) |
-            | Linux | `.AppImage`, `.deb` (Debian, Ubuntu) or `.rpm` (Fedora, openSUSE) |
+      # Stops the job before a badly signed build can be published from the draft.
+      - name: Check the macOS signature
+        if: runner.os == 'macOS' && env.CODE_SIGNED == 'true'
+        shell: bash
+        run: |
+          app=$(find target src-tauri/target -maxdepth 5 -type d -path "*/${{ matrix.target }}/release/bundle/macos/*.app" 2>/dev/null | head -n 1)
+          if [ -z "$app" ]; then echo "::error::No .app bundle found"; exit 1; fi
+          codesign --verify --deep --strict --verbose=2 "$app"
+          codesign -dv --verbose=4 "$app" 2>&1 | grep -E "^(Authority|TeamIdentifier|Timestamp|Runtime)"
+          codesign -dv --verbose=4 "$app" 2>&1 | grep -q "^Authority=Developer ID Application" \
+            || { echo "::error::The app is not signed with a Developer ID certificate"; exit 1; }
+          if [ "$NOTARIZED" = "true" ]; then
+            xcrun stapler validate "$app"
+            spctl -a -vv -t exec "$app"
+          fi
 
-            These builds are not signed with a paid developer certificate yet, so the system warns on first launch:
-
-            - **macOS:** open the app once, then System Settings → Privacy & Security → "Open Anyway".
-            - **Windows:** SmartScreen shows "Windows protected your PC"; choose More info → Run anyway.
+      - name: Check the Windows signatures
+        if: runner.os == 'Windows' && env.CODE_SIGNED == 'true'
+        shell: pwsh
+        run: |
+          $bundle = @("target", "src-tauri/target") |
+            ForEach-Object { Join-Path $_ "${{ matrix.target }}/release/bundle" } |
+            Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $bundle) { throw "No bundle folder found" }
+          $files = Get-ChildItem -Path $bundle -Recurse -Include "*.exe", "*.msi"
+          if (-not $files) { throw "No installers found in $bundle" }
+          $failed = $false
+          foreach ($file in $files) {
+            $sig = Get-AuthenticodeSignature -FilePath $file.FullName
+            Write-Output "$($file.Name): $($sig.Status) $($sig.SignerCertificate.Subject)"
+            if ($sig.Status -ne "Valid") { $failed = $true }
+          }
+          if ($failed) { throw "An installer is not validly signed" }
