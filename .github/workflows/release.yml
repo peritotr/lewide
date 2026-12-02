@@ -217,7 +217,9 @@ jobs:
         if: runner.os == 'macOS' && env.CODE_SIGNED == 'true'
         shell: bash
         run: |
-          app=$(find target src-tauri/target -maxdepth 5 -type d -path "*/${{ matrix.target }}/release/bundle/macos/*.app" 2>/dev/null | head -n 1)
+          # find fails on the folder that does not exist (the workspace builds
+          # into target/), which pipefail would turn into a silent stop.
+          app=$(find target src-tauri/target -maxdepth 5 -type d -path "*/${{ matrix.target }}/release/bundle/macos/*.app" 2>/dev/null | head -n 1 || true)
           if [ -z "$app" ]; then echo "::error::No .app bundle found"; exit 1; fi
           codesign --verify --deep --strict --verbose=2 "$app"
           codesign -dv --verbose=4 "$app" 2>&1 | grep -E "^(Authority|TeamIdentifier|Timestamp|Runtime)"
