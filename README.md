@@ -100,8 +100,10 @@ Download the installer for your system from the
 | Windows 10 and 11 | `LewIDE_…_x64-setup.exe` or `.msi` |
 | Linux | `.AppImage` (any distribution), `.deb` (Debian, Ubuntu) or `.rpm` (Fedora, openSUSE) |
 
-The installers are not signed with a paid developer certificate yet, so the
-first launch shows a warning:
+On macOS, releases after 0.3.0 are signed with a Developer ID certificate and
+notarized by Apple, so they open without a warning. The Windows installers are
+not code-signed yet (that is coming), and version 0.3.0 and earlier are not
+signed on macOS either, so the first launch of those shows a warning:
 
 - **macOS:** open the app once, then go to System Settings → Privacy & Security and choose **Open Anyway**.
 - **Windows:** SmartScreen says "Windows protected your PC"; choose **More info → Run anyway**.

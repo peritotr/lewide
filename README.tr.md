@@ -63,8 +63,10 @@ Sistemine uygun kurulum dosyasını
 | Windows 10 ve 11 | `LewIDE_…_x64-setup.exe` ya da `.msi` |
 | Linux | `.AppImage` (her dağıtım), `.deb` (Debian, Ubuntu) ya da `.rpm` (Fedora, openSUSE) |
 
-Kurulum dosyaları henüz ücretli bir geliştirici sertifikasıyla imzalı değil,
-bu yüzden ilk açılışta uyarı çıkar:
+macOS'ta 0.3.0'dan sonraki sürümler Developer ID sertifikasıyla imzalı ve Apple
+tarafından notarize edilmiş, bu yüzden uyarısız açılır. Windows kurulum dosyaları
+henüz kod imzalı değil (yakında), 0.3.0 ve önceki macOS sürümleri de imzalı değil;
+bu yüzden onların ilk açılışında uyarı çıkar:
 
 - **macOS:** uygulamayı bir kez aç, sonra Sistem Ayarları → Gizlilik ve Güvenlik'te **Yine de Aç**'ı seç.
 - **Windows:** SmartScreen "Windows bilgisayarınızı korudu" der; **Ek bilgi → Yine de çalıştır**'ı seç.

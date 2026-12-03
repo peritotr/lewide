@@ -46,7 +46,7 @@ before every write), English and Turkish, light and dark themes.
 
 **Release**
 
-- Signed and notarized installers for macOS, Windows and Linux
+- Code-signed Windows installers (the release workflow is ready; macOS releases after 0.3.0 are already signed and notarized)
 - Automatic updates (built; switched on with the first release signed for updates)
 
 ## Later
